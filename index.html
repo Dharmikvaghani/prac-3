@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Registration</title>
+
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    body {
+      background: #e9ecef;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .container {
+      max-width: 500px;
+      margin-top: 80px;
+      padding: 30px;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h3 {
+      font-size: 1.8rem;
+      color: #4f4f4f;
+      font-weight: 600;
+    }
+
+    .form-label {
+      font-weight: 500;
+      color: #555;
+    }
+
+    #strengthBar {
+      height: 6px;
+      background-color: #ddd;
+      margin-top: 5px;
+      transition: all 0.3s ease;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: #007bff;
+      border: none;
+      padding: 10px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background-color: #0056b3 !important;
+    }
+
+    button:focus {
+      outline: none;
+    }
+
+    /* Hamburger sidebar */
+    .sidebar {
+      height: 100%;
+      width: 250px;
+      position: fixed;
+      left: -250px;
+      top: 0;
+      background-color: #495057;
+      color: white;
+      transition: 0.3s;
+      padding-top: 60px;
+      z-index: 1000;
+      border-radius: 5px;
+    }
+
+    .sidebar a {
+      padding: 15px 20px;
+      display: block;
+      text-decoration: none;
+      color: white;
+      font-size: 1.2rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .sidebar a:hover {
+      background-color: #6c757d;
+    }
+
+    .open-btn {
+      font-size: 30px;
+      color: #333;
+      cursor: pointer;
+      margin-left: 15px;
+      margin-top: 15px;
+      transition: transform 0.2s ease;
+    }
+
+    .open-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .active-sidebar {
+      left: 0;
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        padding: 20px;
+        margin-top: 40px;
+      }
+
+      .sidebar {
+        width: 200px;
+      }
+
+      .open-btn {
+        font-size: 28px;
+        margin-left: 10px;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+      }
+
+      button {
+        font-size: 1rem;
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Hamburger Button -->
+  <div class="open-btn text-dark">
+    <i class="fas fa-bars" onclick="toggleSidebar()"></i>
+  </div>
+
+  <!-- Sidebar -->
+  <div id="sidebar" class="sidebar">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </div>
+
+  <!-- Registration Form -->
+  <div class="container bg-white p-4 rounded shadow">
+    <h3 class="text-center mb-3">User Registration</h3>
+    <form id="registrationForm">
+      <div class="mb-3">
+        <label for="fullName" class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="fullName" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="email" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="mobile" class="form-label">Mobile Number</label>
+        <input type="tel" class="form-control" id="mobile" pattern="[0-9]{10}" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="birthdate" class="form-label">Birthdate</label>
+        <input type="date" class="form-control" id="birthdate" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label d-block">Gender</label>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="gender" id="genderMale" value="Male" required>
+          <label class="form-check-label" for="genderMale">Male</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="gender" id="genderFemale" value="Female" required>
+          <label class="form-check-label" for="genderFemale">Female</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="gender" id="genderOther" value="Other" required>
+          <label class="form-check-label" for="genderOther">Other</label>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" required>
+        <div id="strengthBar" class="w-100 mt-1"></div>
+      </div>
+
+      <div class="mb-3">
+        <label for="confirmPassword" class="form-label">Confirm Password</label>
+        <input type="password" class="form-control" id="confirmPassword" required>
+      </div>
+
+      <div class="text-danger mb-2" id="error-message"></div>
+
+      <button type="submit" class="btn btn-primary w-100">Register</button>
+    </form>
+  </div>
+
+  <!-- Bootstrap & JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const form = document.getElementById("registrationForm");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const strengthBar = document.getElementById("strengthBar");
+    const errorMessage = document.getElementById("error-message");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      if (password.value !== confirmPassword.value) {
+        errorMessage.textContent = "Passwords do not match!";
+        return;
+      }
+
+      if (!form.checkValidity()) {
+        errorMessage.textContent = "Please fill all fields correctly.";
+        return;
+      }
+
+      errorMessage.textContent = "";
+      alert("Form submitted successfully!");
+      form.reset();
+      strengthBar.style.width = "0";
+    });
+
+    password.addEventListener("input", function () {
+      const val = password.value;
+      let strength = 0;
+
+      if (val.length >= 8) strength++;
+      if (/[A-Z]/.test(val)) strength++;
+      if (/[0-9]/.test(val)) strength++;
+      if (/[@$!%*?&]/.test(val)) strength++;
+
+      const colors = ["#dc3545", "#fd7e14", "#28a745", "#007bff"];
+      strengthBar.style.width = `${strength * 25}%`;
+      strengthBar.style.backgroundColor = colors[strength - 1] || "#ddd";
+    });
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      sidebar.classList.toggle("active-sidebar");
+    }
+  </script>
+</body>
+</html>
